@@ -1,0 +1,377 @@
+/* Estilização baseada na identidade visual do site chrispsicologia.com */
+
+:root {
+    --cor-principal: #5D6D68; /* Verde escuro/acinzentado */
+    --cor-fundo: #F9F7F3; /* Bege claro */
+    --cor-destaque: #E3D9C6; /* Bege mais escuro */
+    --cor-texto: #333;
+    --cor-branco: #FFFFFF;
+    --sombra-suave: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --cor-perigo: #d9534f; /* Vermelho suave para ações de excluir */
+    --cor-sucesso: #28a745; /* Verde padrão para sucesso */
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Questrial', sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.dashboard-container {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+/* --- Barra Lateral (Sidebar) --- */
+.sidebar {
+    width: 260px;
+    background-color: var(--cor-branco);
+    border-right: 1px solid #ECE8E1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    box-sizing: border-box;
+    transition: width 0.3s ease;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 25px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #ECE8E1;
+}
+
+.sidebar-logo {
+    width: 35px;
+    height: 35px;
+}
+
+.sidebar-header h2 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: var(--cor-principal);
+    font-weight: 600;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-nav li {
+    margin-bottom: 10px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--cor-principal);
+    font-weight: 500;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-link:hover {
+    background-color: var(--cor-fundo);
+}
+
+.nav-link.active {
+    background-color: var(--cor-principal);
+    color: var(--cor-branco);
+}
+
+.nav-icon {
+    width: 22px;
+    height: 22px;
+    margin-right: 15px;
+    filter: invert(38%) sepia(11%) saturate(589%) hue-rotate(108deg) brightness(95%) contrast(88%); /* Converte o ícone para a cor --cor-principal */
+    transition: filter 0.2s ease;
+}
+
+.nav-link.active .nav-icon {
+    filter: brightness(0) invert(1); /* Converte o ícone para branco */
+}
+
+/* --- Conteúdo Principal --- */
+.main-content {
+    flex-grow: 1;
+    padding: 40px;
+    overflow-y: auto;
+    position: relative;
+}
+
+.main-content h1 {
+    color: var(--cor-principal);
+    font-size: 2.5rem;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.main-content p {
+    font-size: 1.2rem;
+    color: #666;
+    max-width: 600px;
+}
+
+.main-background-banner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    z-index: -1; 
+    opacity: 1;
+}
+
+.content-section {
+    display: none;
+    animation: fadeIn 0.4s ease-out;
+}
+
+.content-section.visible {
+    display: block; /* Visível quando ativo */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   NOVOS ESTILOS PARA LISTAGEM E CRUD (ADICIONADOS ABAIXO)
+   ============================================================ */
+
+/* Cabeçalho da Seção (Título + Botão Novo) */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #ECE8E1;
+}
+
+.section-header h1 {
+    margin: 0; /* Remove margem extra do h1 original para alinhamento */
+    font-size: 2rem;
+}
+
+/* Botões Padrão do Sistema */
+.btn-primary {
+    background-color: var(--cor-principal);
+    color: var(--cor-branco);
+    border: 1px solid var(--cor-principal);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-family: 'Questrial', sans-serif;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.btn-primary:hover {
+    background-color: transparent;
+    color: var(--cor-principal);
+    border: 1px solid var(--cor-principal);
+}
+
+/* Botões de Ação na Tabela (Ícones) */
+.btn-icon {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+    font-size: 1.1rem;
+    margin: 0 2px;
+}
+
+.btn-edit { color: #2196F3; } /* Azul para editar */
+.btn-edit:hover { background-color: #e3f2fd; }
+
+.btn-delete { color: var(--cor-perigo); } /* Vermelho para excluir */
+.btn-delete:hover { background-color: #ffebee; }
+
+/* Estilos da Tabela */
+.table-container {
+    background-color: var(--cor-branco);
+    border-radius: 12px;
+    box-shadow: var(--sombra-suave);
+    overflow: hidden; /* Para bordas arredondadas */
+    border: 1px solid #ECE8E1;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.admin-table th {
+    background-color: var(--cor-principal);
+    color: var(--cor-branco);
+    padding: 15px 20px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.admin-table td {
+    padding: 15px 20px;
+    border-bottom: 1px solid #f0f0f0;
+    color: var(--cor-texto);
+    font-size: 0.95rem;
+    vertical-align: middle;
+}
+
+.admin-table tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-table tr:hover {
+    background-color: #fafafa;
+}
+
+/* Badges de Status (Etiquetas coloridas) */
+.badge {
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: capitalize;
+    display: inline-block;
+}
+
+.badge-pendente { background-color: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+.badge-confirmado, .badge-ativo, .badge-pago { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+.badge-cancelado, .badge-inativo { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+.badge-realizada { background-color: #cce5ff; color: #004085; border: 1px solid #b8daff; }
+
+/* --- Modais (Popups de Edição/Criação) --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* Fundo escuro translúcido */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.modal-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background-color: var(--cor-fundo);
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+    border: 1px solid #ECE8E1;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-overlay.open .modal-content {
+    transform: translateY(0);
+}
+
+.modal-content h2 {
+    color: var(--cor-principal);
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-align: center;
+    border-bottom: 1px solid #d3d3d3;
+    padding-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+/* Formulários dentro do Modal */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--cor-principal);
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+.form-group input, 
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: 'Questrial', sans-serif;
+    font-size: 1rem;
+    box-sizing: border-box;
+    background-color: var(--cor-branco);
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus, 
+.form-group select:focus {
+    outline: none;
+    border-color: var(--cor-principal);
+}
+
+/* Rodapé do Modal (Botões de Ação) */
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #d3d3d3;
+}
+
+.btn-cancel {
+    background-color: transparent;
+    border: 1px solid #999;
+    color: #666;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Questrial', sans-serif;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.btn-cancel:hover {
+    background-color: #eee;
+    color: #333;
+    border-color: #666;
+}

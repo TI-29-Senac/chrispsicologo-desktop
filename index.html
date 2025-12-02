@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - Chris Psicologia</title>
+    
+    <link rel="stylesheet" href="./src/Views/dashboard.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Questrial&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div class="dashboard-container">
+      
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <img src="img/chris-logo.ico" alt="Logo" class="sidebar-logo">
+          <h2>Chris Psicologia</h2>
+        </div>
+        <nav class="sidebar-nav">
+          <ul>
+            <li>
+              <a href="#" id="link-home" class="nav-link active">
+                <img src="img/home.svg" alt="" class="nav-icon">
+                <span>Home</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" id="link-agendamentos" class="nav-link">
+                <img src="img/relogio.svg" alt="" class="nav-icon">
+                <span>Agendamentos</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" id="link-pagamentos" class="nav-link">
+                <img src="img/pagamento.svg" alt="" class="nav-icon">
+                <span>Pagamentos</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" id="link-usuarios" class="nav-link">
+                <img src="img/usuario.svg" alt="" class="nav-icon">
+                <span>Cadastro de Usuários</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="main-content" id="main-content">
+        
+        <div id="section-home" class="content-section visible">
+          <img src="img/banner_1.png" alt="" class="main-background-banner">
+            <h1>Bem-vindo(a)</h1>
+            <p>Painel Administrativo Chris Psicologia</p>
+            </div>
+
+        <div id="section-agendamentos" class="content-section">
+          <div class="section-header">
+            <h1>Agendamentos</h1>
+            <button class="btn-primary" id="btn-novo-agendamento">+ Novo Agendamento</button>
+          </div>
+          <div class="table-container">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Paciente</th>
+                  <th>Profissional</th>
+                  <th>Status</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-agendamentos-body">
+                </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="section-pagamentos" class="content-section">
+          <div class="section-header">
+            <h1>Pagamentos</h1>
+          </div>
+          <div class="table-container">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Valor</th>
+                  <th>Tipo</th>
+                  <th>Status</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-pagamentos-body">
+                 </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="section-usuarios" class="content-section">
+          <div class="section-header">
+            <h1>Usuários</h1>
+            <button class="btn-primary" id="btn-novo-usuario">+ Novo Usuário</button>
+          </div>
+          <div class="table-container">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>Email</th>
+                  <th>Tipo</th>
+                  <th>Status</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-usuarios-body">
+                 </tbody>
+            </table>
+          </div>
+        </div>
+
+      </main>
+    </div>
+
+    <div id="modal-form" class="modal-overlay">
+      <div class="modal-content">
+        <h2 id="modal-titulo">Título do Modal</h2>
+        <form id="form-dinamico">
+          <div id="modal-campos"></div>
+          
+          <div class="modal-actions">
+            <button type="button" class="btn-cancel" id="btn-fechar-modal">Cancelar</button>
+            <button type="submit" class="btn-primary">Salvar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="./src/renderer.js"></script>
+  </body>
+</html>
